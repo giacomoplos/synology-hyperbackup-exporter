@@ -15,7 +15,7 @@ First, you'll need a DSM user without administrator privileges with delegated **
 1. Download one Compose file and save it as `compose.yaml` in your deployment directory.
    - Download [compose.yaml](compose.yaml) if the NAS certificate is trusted by the system.
    - Download [compose.ca.yaml](compose.ca.yaml) if the NAS certificate uses a private CA. Save the public PEM CA certificate or CA bundle as `ca.crt` next to the Compose file. The container needs read access to that certificate.
-2. Set the required environment variables in the same directory as the Compose file. Download [.env.example](.env.example) as `.env` in the same directory and fill in your values. Single-quote passwords containing literal characters such as `$`. [Docker Compose variable.
+2. Set the required environment variables in the same directory as the Compose file. Download [.env.example](.env.example) as `.env` in the same directory and fill in your values.
 
 3. Pull and start the exporter.
 
