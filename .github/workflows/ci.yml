@@ -76,9 +76,9 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           revision=$(git rev-parse HEAD)
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
-            image_tags=(--tag "${image}:${GITHUB_REF_NAME}")
+            image_tags=(--tag "${image}:${GITHUB_REF_NAME}" --tag "${image}:latest")
           else
-            image_tags=(--tag "${image}:latest" --tag "${image}:sha-${revision}")
+            image_tags=(--tag "${image}:sha-${revision}")
           fi
 
           docker buildx build \
