@@ -10,3 +10,4 @@ certs/
 *.pfx
 /dsm_password
 /exporter
+.idea/
