@@ -1,0 +1,12 @@
+.env*
+!.env.example
+secrets/
+certs/
+*.crt
+*.cer
+*.pem
+*.key
+*.p12
+*.pfx
+/dsm_password
+/exporter

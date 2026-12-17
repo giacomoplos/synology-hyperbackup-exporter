@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!go.mod
+!go.sum
+!cmd/exporter/*.go
+!internal/collector/*.go
+!internal/config/*.go
+!internal/server/*.go
+!internal/synology/*.go

@@ -1,0 +1,25 @@
+services:
+  hyperbackup-exporter:
+    image: ghcr.io/giacomoplos/synology-hyperbackup-exporter:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9771:9771"
+    environment:
+      DSM_URL: ${DSM_URL:?set DSM_URL}
+      DSM_USERNAME: ${DSM_USERNAME:?set DSM_USERNAME}
+      DSM_PASSWORD: ${DSM_PASSWORD:?set DSM_PASSWORD}
+      DSM_CA_FILE: /certs/ca.crt
+      DSM_TIMEZONE: ${DSM_TIMEZONE:-Europe/Rome}
+      SCRAPE_INTERVAL: ${SCRAPE_INTERVAL:-5m}
+      HTTP_TIMEOUT: ${HTTP_TIMEOUT:-15s}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - type: bind
+        source: ./ca.crt
+        target: /certs/ca.crt
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
